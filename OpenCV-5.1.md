@@ -168,7 +168,35 @@ Most code written for 5.0 builds and runs on 5.1 unchanged. The exceptions are l
 
 ### Performance
 
-<!-- TODO: benchmark tables for Intel i9, Intel i7, Apple M5 and AMD -->
+The numbers below are inference time in **milliseconds (lower is better)**.
+**ONNX Runtime (1.31.0)** is the official Python package with the CPU execution provider.
+Both runtimes use all logical CPUs of the machine. A representative selection is shown here;
+see the [complete benchmark tables](OpenCV-5.1-DNN-Benchmarks) for every model, the test
+setup and output checks.
+
+<!-- TODO: Intel i9 and Intel i7 tables -->
+
+**Apple M5**
+
+| Model | OpenCV | ONNX Runtime (1.31.0) |
+|---|---|---|
+| MobileNetv2 | 5.03 | 7.80 |
+| ResNet_50_v1 | 22.50 | 38.75 |
+| YOLOv8 | 25.40 | 82.21 |
+| VIT_Base_Patch16_224 | 82.75 | 122.6 |
+| SAM2 ENCODER | 7275 | 7648 |
+
+**AMD Ryzen 9 9950X**
+
+| Model | OpenCV | ONNX Runtime (1.31.0) |
+|---|---|---|
+| MobileNetv2 | 2.14 | 1.68 |
+| ResNet_50_v1 | 7.99 | 6.47 |
+| YOLOv8 | 12.28 | 15.02 |
+| VIT_Base_Patch16_224 | 24.04 | 26.75 |
+| SAM2 ENCODER | 1531 | 2298 |
+
+**[View complete benchmark tables →](OpenCV-5.1-DNN-Benchmarks)**
 
 ---
 
