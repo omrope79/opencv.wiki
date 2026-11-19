@@ -21,11 +21,13 @@ OpenCV 5.0 are on the [OpenCV 5 DNN Benchmarks](OpenCV-5-DNN-Benchmarks) page.
   ([e4f78fb](https://github.com/opencv/opencv/commit/e4f78fbcf1a773fbed69e14500e8b734963eb585)),
   Release build of the core, imgproc, dnn and python3 modules, without CUDA, OpenCL or
   ONNX Runtime.
-* **ONNX Runtime:** 1.31.1 on Intel i9, 1.31.0 on Apple M5 and AMD, CPU execution provider.
+* **ONNX Runtime:** 1.31.1 on Intel i9 and Intel i7, 1.31.0 on Apple M5 and AMD, CPU
+  execution provider.
 
 | Machine | CPU | Threads | Memory | OS | Compiler |
 |---|---|---|---|---|---|
 | Intel i9 | Intel Core i9-14900KS | 32 | 125 GB | Linux 6.8 | GCC 11.4 |
+| Intel i7 | Intel Core i7-8700K | 12 | 60 GB | Linux 6.17 | GCC 15.2 |
 | Apple M5 | Apple M5 (MacBook Air) | 10 | 16 GB | macOS 26.7.3 | Apple clang 21 |
 | AMD | AMD Ryzen 9 9950X, 16 cores | 32 | 123 GB | Linux 6.17 | GCC 13.3 |
 
@@ -101,6 +103,79 @@ OpenCV 5.0 are on the [OpenCV 5 DNN Benchmarks](OpenCV-5-DNN-Benchmarks) page.
 | RF-DETR | 85.35 | 109.6 |
 | RT-DETR | 107.2 | 92.89 |
 | BERT (128 tokens) | 27.43 | 23.23 |
+
+---
+
+## Intel i7
+
+| Model | OpenCV | ONNX Runtime (1.31.1) |
+|---|---|---|
+| Qwen2.5-0.5B-Instruct (Q4) | 55.53 | 40.94 |
+| BlazeFace | 1.38 | 1.01 |
+| NanoTrack (backbone) | 1.08 | 0.87 |
+| NanoTrack (head) | 0.63 | 0.38 |
+| SwinIR | 2459 | 2980 |
+| X-Feat | 16.18 | 9.59 |
+| YuNet | 1.98 | 0.81 |
+| AlexNet_ONNX | 13.73 | 12.22 |
+| GoogLeNet_ONNX | 9.89 | 9.05 |
+| SqueezeNet_ONNX | 2.58 | 1.41 |
+| DenseNet121_ONNX | 23.37 | 17.46 |
+| Inception_ONNX | 11.35 | 7.31 |
+| ResNet50_QDQ | 62.25 | 11.92 |
+| MobileNetv2 | 3.66 | 2.21 |
+| EfficientNet | 9.93 | 7.05 |
+| VIT_Base_Patch16_224 | 74.25 | 73.94 |
+| DeiT_Tiny_Patch16_224 | 10.15 | 7.33 |
+| MobileViT_XS | 13.34 | 11.75 |
+| MobileViTv2_100 | 16.63 | 15.65 |
+| BEiT_Base_Patch16_224 | 76.07 | 78.25 |
+| YOLOv3 | 151.8 | 105.6 |
+| YOLOv4 | 313.2 | 488.3 |
+| YOLOv4_tiny | 19.41 | 12.92 |
+| YOLOv5 | 26.11 | 15.19 |
+| YOLOv8 | 25.42 | 24.76 |
+| YOLOX | 66.85 | 51.86 |
+| MobileNet_SSD_v1_ONNX | 23.87 | 13.31 |
+| SFace | 4.33 | 7.91 |
+| MPPalm | 3.65 | 4.29 |
+| MPHand | 2.20 | 1.03 |
+| MPPose | 5.81 | 4.20 |
+| PPHumanSeg | 4.86 | 4.14 |
+| CRNN | 4.44 | 3.15 |
+| ppocr | 43.13 | 48.72 |
+| VitTrack | 2.94 | 1.15 |
+| BERT | 20.04 | 18.36 |
+| FacePaint | 722.2 | 993.9 |
+| RAFT | 975.2 | 1039 |
+| NAFNet | 3975 | 4429 |
+| U2 Net | 297.5 | 442.1 |
+| Fast Neural Style | 40.86 | 61.99 |
+| ResNet_18_v1 | 8.79 | 7.66 |
+| ResNet_50_v1 | 18.60 | 17.43 |
+| yolo26n | 21.84 | 23.86 |
+| yolo26m_seg | 300.0 | 438.2 |
+| BiRefNet | 12435 | 14581 |
+| depth_anything | 301.1 | 382.2 |
+| Dinov2 | 35.49 | 60.20 |
+| Dinov3 | error | 77.59 |
+| owlv2 | 2625 | 3655 |
+| Segformer | 431.0 | 437.8 |
+| SigLip | 101.6 | 105.1 |
+| RetinaFACE | 68.05 | 47.87 |
+| RTMPose | 11.11 | 8.10 |
+| SAM2 ENCODER | 5158 | 6070 |
+| SAM2 DECODER | 29.24 | 21.92 |
+| SAM3 (Encoder) | 18358 | 11978 |
+| SAM3 (Decoder) | 47.52 | 30.55 |
+| trOCR (Encoder) | 238.8 | 225.0 |
+| trOCR (Decoder) | 106.2 | 37.83 |
+| Grounding DINO | 3428 | 3012 |
+| RealEsrGAN | 1256 | 1429 |
+| VIT_B_32 | 24.61 | 26.72 |
+| RF-DETR | 231.0 | 227.8 |
+| RT-DETR | 336.4 | 229.1 |
+| BERT (128 tokens) | 66.65 | 65.83 |
 
 ---
 

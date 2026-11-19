@@ -179,7 +179,25 @@ Both runtimes use all logical CPUs of the machine. A representative selection is
 see the [complete benchmark tables](OpenCV-5.1-DNN-Benchmarks) for every model, the test
 setup and output checks.
 
-<!-- TODO: Intel i9 and Intel i7 tables -->
+**Intel i9**
+
+| Model | OpenCV | ONNX Runtime (1.31.1) |
+|---|---|---|
+| MobileNetv2 | 1.24 | 1.16 |
+| ResNet_50_v1 | 7.13 | 14.69 |
+| YOLOv8 | 10.00 | 24.43 |
+| VIT_Base_Patch16_224 | 32.61 | 43.18 |
+| SAM2 ENCODER | 1693 | 2308 |
+
+**Intel i7**
+
+| Model | OpenCV | ONNX Runtime (1.31.1) |
+|---|---|---|
+| MobileNetv2 | 3.66 | 2.21 |
+| ResNet_50_v1 | 18.60 | 17.43 |
+| YOLOv8 | 25.42 | 24.76 |
+| VIT_Base_Patch16_224 | 74.25 | 73.94 |
+| SAM2 ENCODER | 5158 | 6070 |
 
 **Apple M5**
 
