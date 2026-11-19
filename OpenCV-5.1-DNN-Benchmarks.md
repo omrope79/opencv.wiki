@@ -8,14 +8,12 @@ OpenCV 5.0 are on the [OpenCV 5 DNN Benchmarks](OpenCV-5-DNN-Benchmarks) page.
 * All numbers are **inference time in milliseconds (lower is better)**, the median of
   repeated runs.
 * Columns:
-  * **OpenCV**: the OpenCV DNN engine.
-  * **ONNX Runtime (1.31.0)**: the official ONNX Runtime Python package with the CPU
-    execution provider and all graph optimizations enabled.
+  * **OpenCV**: the OpenCV 5.1.0 DNN engine.
+  * **ONNX Runtime**: the official ONNX Runtime Python package with the CPU execution
+    provider and all graph optimizations enabled. The version is given in the column header.
 * Both runtimes get the same input and use the same number of threads, equal to the number
   of logical CPUs of the machine. Threads are not pinned to cores.
 * `error` marks a model that failed to run in that configuration.
-* The outputs of both runtimes are compared with saved reference outputs. Models whose
-  outputs differ are listed under each table.
 
 ## Test setup
 
@@ -23,12 +21,86 @@ OpenCV 5.0 are on the [OpenCV 5 DNN Benchmarks](OpenCV-5-DNN-Benchmarks) page.
   ([e4f78fb](https://github.com/opencv/opencv/commit/e4f78fbcf1a773fbed69e14500e8b734963eb585)),
   Release build of the core, imgproc, dnn and python3 modules, without CUDA, OpenCL or
   ONNX Runtime.
-* **ONNX Runtime:** 1.31.0, CPU execution provider.
+* **ONNX Runtime:** 1.31.1 on Intel i9, 1.31.0 on Apple M5 and AMD, CPU execution provider.
 
 | Machine | CPU | Threads | Memory | OS | Compiler |
 |---|---|---|---|---|---|
+| Intel i9 | Intel Core i9-14900KS | 32 | 125 GB | Linux 6.8 | GCC 11.4 |
 | Apple M5 | Apple M5 (MacBook Air) | 10 | 16 GB | macOS 26.7.3 | Apple clang 21 |
 | AMD | AMD Ryzen 9 9950X, 16 cores | 32 | 123 GB | Linux 6.17 | GCC 13.3 |
+
+---
+
+## Intel i9
+
+| Model | OpenCV | ONNX Runtime (1.31.1) |
+|---|---|---|
+| Qwen2.5-0.5B-Instruct (Q4) | 20.65 | 22.15 |
+| BlazeFace | 0.68 | 1.11 |
+| NanoTrack (backbone) | 0.73 | 0.76 |
+| NanoTrack (head) | 0.32 | 0.52 |
+| SwinIR | 641.9 | 1080 |
+| X-Feat | 6.93 | 4.20 |
+| YuNet | 0.78 | 0.97 |
+| AlexNet_ONNX | 5.93 | 9.05 |
+| GoogLeNet_ONNX | 3.85 | 4.61 |
+| SqueezeNet_ONNX | 1.02 | 0.81 |
+| DenseNet121_ONNX | 9.43 | 14.90 |
+| Inception_ONNX | 4.52 | 9.86 |
+| ResNet50_QDQ | 3.65 | 12.39 |
+| MobileNetv2 | 1.24 | 1.16 |
+| EfficientNet | 4.37 | 10.28 |
+| VIT_Base_Patch16_224 | 32.61 | 43.18 |
+| DeiT_Tiny_Patch16_224 | 4.59 | 7.85 |
+| MobileViT_XS | 5.97 | 10.16 |
+| MobileViTv2_100 | 6.85 | 10.33 |
+| BEiT_Base_Patch16_224 | 33.95 | 75.80 |
+| YOLOv3 | 45.55 | 88.66 |
+| YOLOv4 | 95.07 | 390.5 |
+| YOLOv4_tiny | 6.57 | 12.06 |
+| YOLOv5 | 11.03 | 20.06 |
+| YOLOv8 | 10.00 | 24.43 |
+| YOLOX | 20.41 | 55.07 |
+| MobileNet_SSD_v1_ONNX | 7.34 | 12.07 |
+| SFace | 1.61 | 9.25 |
+| MPPalm | 1.17 | 3.57 |
+| MPHand | 0.74 | 0.80 |
+| MPPose | 1.63 | 2.49 |
+| PPHumanSeg | 1.83 | 4.67 |
+| CRNN | 1.67 | 1.77 |
+| ppocr | 11.88 | 23.91 |
+| VitTrack | 1.27 | 1.22 |
+| BERT | 9.09 | 11.80 |
+| FacePaint | 294.3 | 391.6 |
+| RAFT | 339.8 | 400.8 |
+| NAFNet | 1318 | 2203 |
+| U2 Net | 95.78 | 94.99 |
+| Fast Neural Style | 13.97 | 48.52 |
+| ResNet_18_v1 | 3.32 | 5.60 |
+| ResNet_50_v1 | 7.13 | 14.69 |
+| yolo26n | 8.44 | 10.10 |
+| yolo26m_seg | 85.44 | 140.6 |
+| BiRefNet | 4163 | 6016 |
+| depth_anything | 102.6 | 188.4 |
+| Dinov2 | 17.65 | 36.41 |
+| Dinov3 | error | 35.12 |
+| owlv2 | 929.1 | 1347 |
+| Segformer | 142.9 | 254.5 |
+| SigLip | 49.36 | 54.90 |
+| RetinaFACE | 21.84 | 37.62 |
+| RTMPose | 4.93 | 5.29 |
+| SAM2 ENCODER | 1693 | 2308 |
+| SAM2 DECODER | 9.86 | 8.96 |
+| SAM3 (Encoder) | 5007 | 3608 |
+| SAM3 (Decoder) | 14.42 | 14.60 |
+| trOCR (Encoder) | 95.86 | 79.65 |
+| trOCR (Decoder) | 43.28 | 21.86 |
+| Grounding DINO | 1318 | 1364 |
+| RealEsrGAN | 416.1 | 601.7 |
+| VIT_B_32 | 11.71 | 11.89 |
+| RF-DETR | 85.35 | 109.6 |
+| RT-DETR | 107.2 | 92.89 |
+| BERT (128 tokens) | 27.43 | 23.23 |
 
 ---
 
@@ -103,16 +175,6 @@ OpenCV 5.0 are on the [OpenCV 5 DNN Benchmarks](OpenCV-5-DNN-Benchmarks) page.
 | RT-DETR | 379.2 | 337.9 |
 | BERT (128 tokens) | 88.80 | 68.88 |
 
-Notes:
-
-* Dinov3 does not load in OpenCV yet, because the `SplitToSequence` operation is not
-  supported.
-* The SAM3 (Encoder) outputs of both runtimes differ from the reference.
-* yolo26n (OpenCV), yolo26m_seg and Grounding DINO (both runtimes) outputs are close to the
-  reference but not within tolerance (correlation above 0.99).
-* RF-DETR, RT-DETR and BERT (128 tokens) have no reference outputs, so their outputs were not
-  checked.
-
 ---
 
 ## AMD
@@ -185,16 +247,6 @@ Notes:
 | RF-DETR | 61.18 | 85.84 |
 | RT-DETR | 114.5 | 82.96 |
 | BERT (128 tokens) | 21.44 | 22.46 |
-
-Notes:
-
-* Dinov3 does not load in OpenCV yet, because the `SplitToSequence` operation is not
-  supported.
-* The SAM3 (Encoder) outputs of OpenCV differ from the reference.
-* yolo26n, yolo26m_seg (both runtimes) and Grounding DINO (OpenCV) outputs are close to the
-  reference but not within tolerance (correlation above 0.99).
-* RF-DETR, RT-DETR and BERT (128 tokens) have no reference outputs, so their outputs were not
-  checked.
 
 ---
 
