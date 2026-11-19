@@ -8,10 +8,11 @@ The complete list of changes, with a link to every pull request, is in the
 
 ## What changed from 5.0 to 5.1
 
-The biggest change in OpenCV 5.1 is in the DNN module: the classic engine has been removed,
-and the new engine now runs on NVIDIA GPUs as well as on CPU. Core gained a broadcasting
-element-wise engine and a full set of N-D array operations, text rendering now handles
-complex scripts, and new 3D tools arrived, from an OpenGL visualizer to visual odometry.
+OpenCV 5.1 completes the transition of the DNN module to the new engine: the classic engine
+has been removed, and the new engine runs on NVIDIA GPUs as well as on CPU. The core module
+adds a broadcasting element-wise engine and a complete set of N-D array operations, text
+rendering supports complex scripts, and new 3D functionality ranges from an OpenGL
+visualizer to monocular visual odometry.
 
 Most code written for 5.0 builds and runs on 5.1 unchanged. The exceptions are listed under
 [Cleanup](#cleanup) and in the "Migration notes" part of the
@@ -26,8 +27,8 @@ Most code written for 5.0 builds and runs on 5.1 unchanged. The exceptions are l
 * **One DNN engine, on CPU and GPU.** ONNX and TFLite models are loaded by the new engine,
   which now has a CUDA backend. See [Updated DNN module](#updated-dnn-module).
 * **Consistent saturation.** `cvRound`, `cvFloor`, `cvCeil` and `saturate_cast` now saturate
-  out-of-range values on every platform. Before, the result depended on the CPU: x86 returned
-  `INT_MIN`, while 64-bit ARM and RISC-V wrapped around. 32-bit integer add and subtract saturate
+  out-of-range values on every platform. Previously the result depended on the CPU: x86
+  returned `INT_MIN`, while 64-bit ARM and RISC-V wrapped around. 32-bit integer add and subtract saturate
   as well.
 * **IPP moved into HAL.** Intel IPP calls in imgproc and in core math functions now go
   through the HAL interface, the same way other vendor libraries plug into OpenCV.
@@ -35,13 +36,15 @@ Most code written for 5.0 builds and runs on 5.1 unchanged. The exceptions are l
 * **More functions accept `CV_Bool`:** distanceTransform, connectedComponents, morphological
   operations, matchTemplate masks, SIFT masks, inpaint masks, boundingRect, findTransformECC
   masks and imwrite.
-* **Behavior changes worth checking:**
+* **Behavior changes:**
     * `Net::forward()` keeps the output type of the model. Models that declare FP16 or BF16
       outputs now return FP16 or BF16 `Mat`s; the high-level `Model` classes still return
       float.
-    * `~` and `bitwise_not` on `CV_Bool` are a logical NOT.
+    * `cv::bitwise_not` and `operator~` now invert `CV_Bool` arrays element by element, so
+      `true` becomes `false` and `false` becomes `true`. Previously they flipped every bit of
+      each byte, which turned all elements into `true`.
     * In Python, an `int64` NumPy array becomes `CV_32S` only when all its values fit into
-      `int32`; otherwise it becomes `CV_64S`. Before, it was always truncated to `CV_32S`.
+      `int32`; otherwise it becomes `CV_64S`. Previously it was always truncated to `CV_32S`.
     * In Python, a `Mat` with a zero-length dimension comes back as an empty array of that
       shape instead of `None`.
     * `WITH_UNIFONT` is now `OFF` by default, so the CJK font is no longer built in. See
@@ -118,7 +121,8 @@ Most code written for 5.0 builds and runs on 5.1 unchanged. The exceptions are l
   through the HAL interface instead of calling it directly.
 
 * **Faster on platforms without IPP**, such as Windows on ARM: the Laplacian column filter,
-  pyrUp, pyrDown, adaptiveThreshold, calcHist, boxFilter and blur got vectorized code paths.
+  pyrUp, pyrDown, adaptiveThreshold, calcHist, boxFilter and blur have new vectorized code
+  paths.
 
 ---
 
@@ -142,8 +146,8 @@ Most code written for 5.0 builds and runs on 5.1 unchanged. The exceptions are l
     * Attention gained past/present KV cache inputs, LinearAttention and FlexAttention were
       added, and GroupQueryAttention supports rotary embeddings, which Granite-Docling and
       PaddleOCR-VL need.
-    * `cv::dnn::Tokenizer` now has WordPiece and Unigram methods, so BERT and ALBERT tokenize
-      out of the box.
+    * `cv::dnn::Tokenizer` supports the WordPiece and Unigram methods, which adds BERT and
+      ALBERT tokenization.
     * Quantized models: com.microsoft `MatMulNBits`, DynamicQuantizeLinear, ConvInteger and
       MatMulInteger. Cast and CastLike support FP8, FP4, INT4/UINT4 and E8M0, and FP8 models
       can be loaded.
@@ -181,21 +185,21 @@ setup and output checks.
 
 | Model | OpenCV | ONNX Runtime (1.31.0) |
 |---|---|---|
-| MobileNetv2 | 5.03 | 7.80 |
-| ResNet_50_v1 | 22.50 | 38.75 |
-| YOLOv8 | 25.40 | 82.21 |
-| VIT_Base_Patch16_224 | 82.75 | 122.6 |
-| SAM2 ENCODER | 7275 | 7648 |
+| MobileNetv2 | 4.74 | 4.54 |
+| ResNet_50_v1 | 20.76 | 35.16 |
+| YOLOv8 | 24.36 | 43.03 |
+| VIT_Base_Patch16_224 | 83.44 | 86.29 |
+| SAM2 ENCODER | 5780 | 4243 |
 
 **AMD Ryzen 9 9950X**
 
 | Model | OpenCV | ONNX Runtime (1.31.0) |
 |---|---|---|
-| MobileNetv2 | 2.14 | 1.68 |
-| ResNet_50_v1 | 7.99 | 6.47 |
-| YOLOv8 | 12.28 | 15.02 |
-| VIT_Base_Patch16_224 | 24.04 | 26.75 |
-| SAM2 ENCODER | 1531 | 2298 |
+| MobileNetv2 | 2.15 | 1.73 |
+| ResNet_50_v1 | 7.94 | 6.41 |
+| YOLOv8 | 12.06 | 15.09 |
+| VIT_Base_Patch16_224 | 23.15 | 25.86 |
+| SAM2 ENCODER | 1523 | 2200 |
 
 **[View complete benchmark tables →](OpenCV-5.1-DNN-Benchmarks)**
 
