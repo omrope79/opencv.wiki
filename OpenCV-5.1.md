@@ -181,7 +181,7 @@ setup and output checks.
 
 **Intel i9**
 
-| Model | OpenCV | ONNX Runtime (1.31.1) |
+| Model | OpenCV | ONNX Runtime (1.31.0) |
 |---|---|---|
 | MobileNetv2 | 1.24 | 1.16 |
 | ResNet_50_v1 | 7.13 | 14.69 |
@@ -191,7 +191,7 @@ setup and output checks.
 
 **Intel i7**
 
-| Model | OpenCV | ONNX Runtime (1.31.1) |
+| Model | OpenCV | ONNX Runtime (1.31.0) |
 |---|---|---|
 | MobileNetv2 | 3.66 | 2.21 |
 | ResNet_50_v1 | 18.60 | 17.43 |

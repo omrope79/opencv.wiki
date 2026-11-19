@@ -21,8 +21,7 @@ OpenCV 5.0 are on the [OpenCV 5 DNN Benchmarks](OpenCV-5-DNN-Benchmarks) page.
   ([e4f78fb](https://github.com/opencv/opencv/commit/e4f78fbcf1a773fbed69e14500e8b734963eb585)),
   Release build of the core, imgproc, dnn and python3 modules, without CUDA, OpenCL or
   ONNX Runtime.
-* **ONNX Runtime:** 1.31.1 on Intel i9 and Intel i7, 1.31.0 on Apple M5 and AMD, CPU
-  execution provider.
+* **ONNX Runtime:** 1.31.0, CPU execution provider.
 
 | Machine | CPU | Threads | Memory | OS | Compiler |
 |---|---|---|---|---|---|
@@ -35,7 +34,7 @@ OpenCV 5.0 are on the [OpenCV 5 DNN Benchmarks](OpenCV-5-DNN-Benchmarks) page.
 
 ## Intel i9
 
-| Model | OpenCV | ONNX Runtime (1.31.1) |
+| Model | OpenCV | ONNX Runtime (1.31.0) |
 |---|---|---|
 | Qwen2.5-0.5B-Instruct (Q4) | 20.65 | 22.15 |
 | BlazeFace | 0.68 | 1.11 |
@@ -108,7 +107,7 @@ OpenCV 5.0 are on the [OpenCV 5 DNN Benchmarks](OpenCV-5-DNN-Benchmarks) page.
 
 ## Intel i7
 
-| Model | OpenCV | ONNX Runtime (1.31.1) |
+| Model | OpenCV | ONNX Runtime (1.31.0) |
 |---|---|---|
 | Qwen2.5-0.5B-Instruct (Q4) | 55.53 | 40.94 |
 | BlazeFace | 1.38 | 1.01 |
