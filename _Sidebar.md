@@ -15,6 +15,7 @@
     - [[Custom OpenCV Android SDK and AAR package build|Custom-OpenCV-Android-SDK-and-AAR-package-build]]
     - [[Running native OpenCV code with Hardware Address Sanitizer|Running-native-OpenCV-code-with-Hardware-Address-Sanitizer]]
 - [[OpenCV 5|OpenCV 5]]
+    - [[What's new in OpenCV 5.1|OpenCV-5.1]]
     - [[OpenCV 4.x to 5.x Migration Guide|OpenCV-4-to-5-migration]]
 - [[OpenCV 4|Opencv4]]
     - [[Graph API (G-API)|Graph-API]]

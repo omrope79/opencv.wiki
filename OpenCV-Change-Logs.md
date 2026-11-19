@@ -9,6 +9,8 @@ version:5.1.0
 
 First feature update for OpenCV 5.x has been released.
 
+Here is the [summary](OpenCV-5.1) of what is new in this release.
+
 - Core module:
     - Added broadcasting element-wise engine for arithmetic, comparison and math functions, and `cv::texpr` for fused expressions [#29426](https://github.com/opencv/opencv/issues/29426)
     - Added FP8 depths `CV_8F_E4M3FN` and `CV_8F_E4M3FNUZ` with conversions, random fill and FileStorage support [#29369](https://github.com/opencv/opencv/issues/29369), and SIMD conversions [#29832](https://github.com/opencv/opencv/issues/29832)
